@@ -1,0 +1,8 @@
+{
+  "routes": {
+    "/browse": {},
+    "/dashboard": {},
+    "/how-it-works": {},
+    "/my-activity": {}
+  }
+}
