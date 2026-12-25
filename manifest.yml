@@ -1,0 +1,43 @@
+# FindIt Desktop & PWA Installation Config (Modules 4–7)
+# Compatible with Electron Builder / Tauri / PWA Packaging Pipelines
+appId: edu.campus.findit
+productName: FindIt Campus Lost-and-Found
+version: 1.0.0
+description: Installable PWA with Micro-Frontends, Offline Sync, Semantic AI & OIDC/CSP
+
+pwa:
+  name: FindIt — Campus Lost & Found
+  short_name: FindIt
+  start_url: /
+  display: standalone
+  theme_color: "#4f46e5"
+  background_color: "#f8fafc"
+  icons:
+    - src: /icons/findit-192.png
+      sizes: "192x192"
+      type: image/png
+    - src: /icons/findit-512.png
+      sizes: "512x512"
+      type: image/png
+
+desktop:
+  targets:
+    - platform: windows
+      format: nsis
+    - platform: macos
+      format: dmg
+    - platform: linux
+      format: AppImage
+  window:
+    width: 1280
+    height: 820
+    resizable: true
+    titleBarStyle: default
+
+hosting:
+  frontend: vercel-free-tier   # Alternatives: Netlify / Cloudflare Pages
+  database: supabase-postgres  # Free tier (pgvector ready for M6 embeddings)
+  rate_limit: "5 requests / 60s (HTTP 429)"
+  security:
+    auth: google-oidc
+    csp: "default-src 'self'; script-src 'self' https://cdn.tailwindcss.com; object-src 'none'"
